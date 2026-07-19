@@ -1,202 +1,237 @@
 # ml-05-ensembles
 
-[![Workflow Guide](https://img.shields.io/badge/Pro--Guide-pro--analytics--02-green)](https://denisecase.github.io/pro-analytics-02/workflow-b-apply-example-project/)
-[![Python 3.14](https://img.shields.io/badge/python-3.14%2B-blue?logo=python)](./pyproject.toml)
-[![MIT](https://img.shields.io/badge/license-see%20LICENSE-yellow.svg)](./LICENSE)
-
-> Professional Python project: combining models with ensemble methods.
-
 ## Project Description
 
-This project focuses on learning to combine models to get better predictions.
+This project focuses on learning how to combine models using ensemble methods. Ensemble models use multiple models together to improve prediction accuracy, stability, or generalization.
 
-We learn to:
+The original example project compares a single decision tree with ensemble models. My technical modification applies these same ideas to a new dataset and adds preprocessing and model tuning.
 
-- understand why ensembles outperform single models
-- train random forests and gradient boosting models
-- read feature importance scores
-- tune key hyperparameters
+## Focus of the Project
 
-## Example Notebook + Your Notebook
+This project focuses on:
 
-Keep the example notebook as it is.
-Either copy it or use it to build a new notebook that ends in _yourname.
-See [docs/your-files.md] for more.
+- Understanding why ensembles may outperform single models
+- Training and comparing classification models
+- Using random forest and gradient boosting models
+- Reading feature importance scores
+- Applying preprocessing to numeric and categorical data
+- Tuning a model with `GridSearchCV`
 
-Links:
+## Repository
 
-- [ml_05_case.ipynb](notebooks/ml_05_case.ipynb)
-
-## Working Files
-
-You'll work with these areas:
-
-- **data/raw** - raw data for exploration (only if you add a dataset)
-- **docs/** - project narrative and documentation
-- **src/mlstudio/** - the app is an example; run only (no need to modify)
-- **notebooks/** - interactive analysis
-- **pyproject.toml** - update authorship & links
-- **zensical.toml** - update authorship & links
-
-## Instructions (pro-analytics-02)
-
-Follow the
-[step-by-step workflow guide](https://denisecase.github.io/pro-analytics-02/workflow-b-apply-example-project/)
-to complete:
-
-1. Phase 1. **Start & Run**
-2. Phase 2. **Change Authorship**
-3. Phase 3. **Read & Understand**
-4. Phase 4. **Modify**
-5. Phase 5. **Apply**
-
-## Challenges
-
-Challenges are expected.
-Sometimes instructions may not quite match your operating system.
-When issues occur, share screenshots, error messages, and details about what you tried.
-Working through issues is part of implementing professional projects.
-
-## Success
-
-After completing Phase 1. **Start & Run**, you'll have your own GitHub project,
-with the example notebook executed and committed,
-and running the example module will print out:
+Project repository:
 
 ```shell
-========================
-Executed successfully!
-========================
+https://github.com/Airfirm/ml-05-ensembles
 ```
 
-A new file `project.log` will appear in the root project folder.
+## Example Notebook
 
-## Command Reference
+The original example notebook is:
 
-<details>
-<summary>Show command reference</summary>
+```text
+notebooks/ml_05_case.ipynb
+```
 
-### In a machine terminal (open in your `Repos` folder)
+The example uses the Seaborn Penguins dataset and predicts penguin species. It compares:
 
-After you get a copy of this repo in your own GitHub account,
-open a machine terminal in your `Repos` folder:
+- Single Decision Tree
+- Random Forest
+- Gradient Boosting
+
+## Technical Modification
+
+For my technical modification, I created a new version of the notebook that uses the **Seaborn Titanic dataset**.
+
+Instead of predicting penguin species, my modified notebook predicts whether a Titanic passenger survived.
+
+### New Dataset
+
+Dataset:
+
+```text
+Seaborn Titanic dataset
+```
+
+### Target
+
+Target column:
+
+```text
+survived
+```
+
+This is a supervised classification problem because the model uses known survival outcomes to train and evaluate predictions.
+
+### Features
+
+Numeric features:
+
+- `age`
+- `fare`
+- `sibsp`
+- `parch`
+
+Categorical features:
+
+- `sex`
+- `class`
+- `embark_town`
+- `alone`
+
+## New Skills Applied
+
+This project applies new technical skills beyond the original example.
+
+### Preprocessing Pipeline
+
+The modified notebook uses a preprocessing pipeline to clean and prepare the data before modeling.
+
+Numeric features are handled with:
+
+- Median imputation
+
+Categorical features are handled with:
+
+- Most frequent value imputation
+- One-hot encoding
+
+### ColumnTransformer
+
+The notebook uses `ColumnTransformer` to apply different preprocessing steps to numeric and categorical columns.
+
+### GridSearchCV
+
+The notebook adds `GridSearchCV` to tune the random forest model and test different hyperparameter combinations.
+
+## Models Compared
+
+The modified project compares:
+
+- Single Decision Tree
+- Random Forest
+- Gradient Boosting
+- Tuned Random Forest
+
+The decision tree provides a baseline. The ensemble models are compared against that baseline to see whether the extra complexity is useful.
+
+## Metrics
+
+The project evaluates models using:
+
+- Accuracy
+- Precision
+- Recall
+- F1 score
+
+The F1 score is useful because it balances precision and recall.
+
+## Findings and Visuals
+
+After running the notebook, the project creates charts that summarize the results.
+
+### Model Comparison
+
+![Model Comparison](./docs/images/model_comparison_titanic_femi.png)
+
+This chart compares model performance across the tested classifiers.
+
+### Confusion Matrix
+
+![Confusion Matrix](./docs/images/confusion_matrix_titanic_femi.png)
+
+This visual shows how well the best model predicted survival and non-survival.
+
+### Feature Importance
+
+![Feature Importance](./docs/images/feature_importance_titanic_femi.png)
+
+This chart shows which features were most important to the ensemble model.
+
+## Project Results
+
+The project results include:
+
+- A cleaned modeling dataset
+- A comparison of multiple classification models
+- A tuned random forest model
+- Classification metrics
+- Model comparison chart
+- Confusion matrix
+- Feature importance chart
+
+The results appear in:
+
+- The modified notebook
+- The notebook output cells
+- The project documentation
+- The `docs/images/` folder
+
+## Commands Used
+
+### Clone the Repository
 
 ```shell
-# Replace username with YOUR GitHub username.
 git clone https://github.com/Airfirm/ml-05-ensembles
-
 cd ml-05-ensembles
 code .
 ```
 
-### In a VS Code terminal
-
-These are listed for convenience.
-For best results, follow the detailed instructions in
-[pro-analytics-02 guide](https://denisecase.github.io/pro-analytics-02/).
+### Set Up the Environment
 
 ```shell
 uv self update
 uv python pin 3.14
 uv lock --upgrade
 uv sync --extra dev --extra docs --upgrade
+```
 
-uvx pre-commit install
-uvx pre-commit autoupdate
+### Run the Example Module
 
-git add -A
-uvx pre-commit run --all-files
-# repeat if changes were made
-uvx pre-commit run --all-files
-
-# run the example module to verify the environment (.venv/)
+```shell
 uv run python -m mlstudio.app_case
+```
 
-# run common chores
+### Run Checks
+
+```shell
 uv run ruff format .
 uv run ruff check . --fix
 uv run python -m pyright
 uv run python -m pytest
 uv run python -m zensical build
+```
 
-# save progress
+### Save Progress to GitHub
+
+```shell
 git add -A
-git commit -m "update"
+git commit -m "update module 5 ensemble project"
 git push -u origin main
 ```
 
-</details>
-
-## Notes
-
-- Use the **UP ARROW** and **DOWN ARROW** in the terminal to scroll through past commands.
-- Use `CTRL+f` to find (and replace) text within a file.
-- You do not need to add to or modify `tests/`. They are provided for example only.
-- Many files are silent helpers. Explore as you like, but nothing is required.
-- You do NOT need to understand everything; understanding builds naturally over time.
-
-## Troubleshooting >>>
-
-If you see something like this in your terminal: `>>>` or `...`
-You accidentally started Python interactive mode.
-It happens.
-Press `Ctrl+c` (both keys together) or `Ctrl+Z` then `Enter` on Windows.
-
-## Example Output (Can Remove this Section after You Verify)
-
-```shell
-| INFO | ML | Summarize workflow........
-| INFO | ML | ========================
-| INFO | ML | SUMMARY
-| INFO | ML | ========================
-| INFO | ML | Dataset: hours_scores_case
-| INFO | ML | Original rows: 10
-| INFO | ML | Clean rows: 10
-| INFO | ML | Features: ['hours_studied', 'practice_quizzes', 'attendance_pct', 'sleep_hours', 'prior_score']
-| INFO | ML | Target: score
-| INFO | ML | ----- in a script, call plt.show() once at the end to display all charts -----
-| INFO | ML | ----- in a script, CLOSE the chart windows with the close button to CONTINUE -----
-| INFO | ML | Workflow complete
-| INFO | ML | IMPORTANT: This script creates chart windows.
-| INFO | ML | Close chart windows and terminate this process with CTRL+c as needed.
-| INFO | ML | ========================
-| INFO | ML | Executed successfully!
-| INFO | ML | ========================
-```
-
-## Findings and Visuals
-
-Take screenshots of your charts and provide them here with a discussion.
-In Markdown, display a figure by using:
-an exclamation mark immediately followed by square brackets containing a useful caption
-immediately followed by parentheses containing the relative path to your figure.
-Note: When you start typing the path with a dot (.) for "here, in this directory",
-the IDE may help complete the path.
-
-In your custom project, follow this example, but
-
-- your figures and narrative should reflect your work,
-- this `README.md` should include your commands, process, and visuals, and
-- `docs/index.md` should include your narrative.
-
-Remove unnecessary instructional comments in your custom files.
-
-Update figures to present interesting results from your custom project:
-
-![Provide a Useful Caption](./docs/images/Figure_1.png)
-
-![Provide a Useful Caption](./docs/images/Figure_2.png)
-
 ## Project Documentation
 
-Additional project instructions, terms, and notes:
+Additional documentation is in:
 
-[docs/index.md](docs/index.md)
+```text
+docs/index.md
+```
 
-## Citation
+## What I Learned
 
-[CITATION.cff](./CITATION.cff)
+This project helped me understand how ensemble models can improve classification work. I learned how to compare a single decision tree with random forest and gradient boosting models.
 
-## License
+I also learned how preprocessing pipelines make a project more professional. Using a pipeline helped keep the data preparation and model training steps organized.
 
-[MIT](./LICENSE)
+## Challenges
+
+The most challenging part was setting up the preprocessing for both numeric and categorical columns.
+I had to make sure missing values were handled and categorical features were encoded before fitting the models.
+
+Another challenge was fixing code and type-checking issues in the notebook. Working through those issues helped me better understand the project structure.
+
+## Conclusion
+
+This Module 5 project shows how ensemble methods can be applied to a classification problem.
+The technical modification expands the original example by using a new dataset, adding preprocessing, comparing multiple models, and tuning a random forest model.
