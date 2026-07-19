@@ -124,3 +124,287 @@ dtype: int64
 2026-07-19 14:19:12 | INFO | ML | ========================
 2026-07-19 14:19:12 | INFO | ML | Executed successfully!
 2026-07-19 14:19:12 | INFO | ML | ========================
+2026-07-19 15:04:10 | INFO | M05 | === RUN START ===
+2026-07-19 15:04:10 | INFO | M05 | project=M05
+2026-07-19 15:04:10 | INFO | M05 | repo_dir=ml-05-ensembles
+2026-07-19 15:04:10 | INFO | M05 | python=3.14.2
+2026-07-19 15:04:10 | INFO | M05 | os=Windows 11
+2026-07-19 15:04:10 | INFO | M05 | shell=powershell
+2026-07-19 15:04:10 | INFO | M05 | cwd=notebooks
+2026-07-19 15:04:10 | INFO | M05 | github_actions=False
+2026-07-19 15:04:10 | INFO | M05 | Confirming installation:
+2026-07-19 15:04:10 | INFO | M05 |   python:       3.14.2
+2026-07-19 15:04:10 | INFO | M05 |   pandas:       3.0.3
+2026-07-19 15:04:10 | INFO | M05 |   scikit-learn: 1.9.0
+2026-07-19 15:04:10 | INFO | M05 |   seaborn:      0.13.2
+2026-07-19 15:04:10 | INFO | M05 |   matplotlib:   3.11.1
+2026-07-19 15:06:36 | INFO | M05 | === RUN START ===
+2026-07-19 15:06:36 | INFO | M05 | project=M05
+2026-07-19 15:06:36 | INFO | M05 | repo_dir=ml-05-ensembles
+2026-07-19 15:06:36 | INFO | M05 | python=3.14.2
+2026-07-19 15:06:36 | INFO | M05 | os=Windows 11
+2026-07-19 15:06:36 | INFO | M05 | shell=powershell
+2026-07-19 15:06:36 | INFO | M05 | cwd=notebooks
+2026-07-19 15:06:36 | INFO | M05 | github_actions=False
+2026-07-19 15:06:36 | INFO | M05 | Confirming installation:
+2026-07-19 15:06:36 | INFO | M05 |   python:       3.14.2
+2026-07-19 15:06:36 | INFO | M05 |   pandas:       3.0.3
+2026-07-19 15:06:36 | INFO | M05 |   scikit-learn: 1.9.0
+2026-07-19 15:06:36 | INFO | M05 |   seaborn:      0.13.2
+2026-07-19 15:06:36 | INFO | M05 |   matplotlib:   3.11.1
+2026-07-19 15:06:36 | INFO | M05 | Loading dataset: titanic
+2026-07-19 15:06:37 | INFO | M05 | Loaded: 891 rows, 15 columns
+2026-07-19 15:06:37 | DEBUG | M05 | Columns: ['survived', 'pclass', 'sex', 'age', 'sibsp', 'parch', 'fare', 'embarked', 'class', 'who', 'adult_male', 'deck', 'embark_town', 'alive', 'alone']
+2026-07-19 15:06:37 | INFO | M05 | Original rows: 891
+2026-07-19 15:06:37 | INFO | M05 | Model rows before split: 891
+2026-07-19 15:06:37 | INFO | M05 | Target counts:
+survived
+0    549
+1    342
+Name: count, dtype: int64
+2026-07-19 15:06:37 | INFO | M05 | Missing values:
+survived        0
+pclass          0
+age           177
+sibsp           0
+parch           0
+fare            0
+sex             0
+embarked        2
+class           0
+who             0
+adult_male      0
+alone           0
+dtype: int64
+2026-07-19 15:06:37 | INFO | M05 | Train instances: 712
+2026-07-19 15:06:37 | INFO | M05 | Test instances: 179
+2026-07-19 15:06:37 | INFO | M05 | Created preprocessing pipeline with imputing and one-hot encoding
+2026-07-19 15:06:37 | INFO | M05 | Fitting single tree + two ensembles
+2026-07-19 15:06:37 | INFO | M05 | single_tree        accuracy=0.827 precision=0.817 recall=0.710 f1=0.760
+2026-07-19 15:06:37 | INFO | M05 | random_forest      accuracy=0.832 precision=0.810 recall=0.739 f1=0.773
+2026-07-19 15:06:37 | INFO | M05 | gradient_boosting  accuracy=0.810 precision=0.807 recall=0.667 f1=0.730
+2026-07-19 15:06:37 | INFO | M05 | Tuning random forest with GridSearchCV
+2026-07-19 15:06:48 | INFO | M05 | Best GridSearchCV params: {'model__max_depth': None, 'model__min_samples_leaf': 3, 'model__n_estimators': 100}
+2026-07-19 15:06:48 | INFO | M05 | Best CV f1 score: 0.757
+2026-07-19 15:06:48 | INFO | M05 | Tuned random forest test accuracy: 0.821
+2026-07-19 15:06:48 | INFO | M05 | Tuned random forest test precision: 0.836
+2026-07-19 15:06:48 | INFO | M05 | Tuned random forest test recall: 0.667
+2026-07-19 15:06:48 | INFO | M05 | Tuned random forest test f1: 0.742
+2026-07-19 15:06:49 | INFO | M05 | ========================
+2026-07-19 15:06:49 | INFO | M05 | SUMMARY
+2026-07-19 15:06:49 | INFO | M05 | ========================
+2026-07-19 15:06:49 | INFO | M05 | Dataset: titanic
+2026-07-19 15:06:49 | INFO | M05 | Target: survived classification
+2026-07-19 15:06:49 | INFO | M05 | Compared: single decision tree vs random forest vs gradient boosting
+2026-07-19 15:06:49 | INFO | M05 | New skill: preprocessing pipeline plus GridSearchCV tuning
+2026-07-19 15:06:49 | INFO | M05 | Best tuned random forest params: {'model__max_depth': None, 'model__min_samples_leaf': 3, 'model__n_estimators': 100}
+2026-07-19 15:06:49 | INFO | M05 | Tuned random forest accuracy: 0.821
+2026-07-19 15:06:49 | INFO | M05 | Tuned random forest f1: 0.742
+2026-07-19 15:06:49 | INFO | M05 | Executed successfully!
+2026-07-19 15:12:17 | INFO | M05 | Fitting single tree + two ensembles
+2026-07-19 15:12:17 | INFO | M05 | single_tree        accuracy=0.827 precision=0.817 recall=0.710 f1=0.760
+2026-07-19 15:12:17 | INFO | M05 | random_forest      accuracy=0.832 precision=0.810 recall=0.739 f1=0.773
+2026-07-19 15:12:18 | INFO | M05 | gradient_boosting  accuracy=0.810 precision=0.807 recall=0.667 f1=0.730
+2026-07-19 15:12:58 | INFO | M05 | === RUN START ===
+2026-07-19 15:12:58 | INFO | M05 | project=M05
+2026-07-19 15:12:58 | INFO | M05 | repo_dir=ml-05-ensembles
+2026-07-19 15:12:58 | INFO | M05 | python=3.14.2
+2026-07-19 15:12:58 | INFO | M05 | os=Windows 11
+2026-07-19 15:12:58 | INFO | M05 | shell=powershell
+2026-07-19 15:12:58 | INFO | M05 | cwd=notebooks
+2026-07-19 15:12:58 | INFO | M05 | github_actions=False
+2026-07-19 15:12:58 | INFO | M05 | Confirming installation:
+2026-07-19 15:12:58 | INFO | M05 |   python:       3.14.2
+2026-07-19 15:12:58 | INFO | M05 |   pandas:       3.0.3
+2026-07-19 15:12:58 | INFO | M05 |   scikit-learn: 1.9.0
+2026-07-19 15:12:58 | INFO | M05 |   seaborn:      0.13.2
+2026-07-19 15:12:58 | INFO | M05 |   matplotlib:   3.11.1
+2026-07-19 15:12:58 | INFO | M05 | Loading dataset: titanic
+2026-07-19 15:12:58 | INFO | M05 | Loaded: 891 rows, 15 columns
+2026-07-19 15:12:58 | DEBUG | M05 | Columns: ['survived', 'pclass', 'sex', 'age', 'sibsp', 'parch', 'fare', 'embarked', 'class', 'who', 'adult_male', 'deck', 'embark_town', 'alive', 'alone']
+2026-07-19 15:12:58 | INFO | M05 | Original rows: 891
+2026-07-19 15:12:58 | INFO | M05 | Model rows before split: 891
+2026-07-19 15:12:58 | INFO | M05 | Target counts:
+survived
+0    549
+1    342
+Name: count, dtype: int64
+2026-07-19 15:12:58 | INFO | M05 | Missing values:
+survived        0
+pclass          0
+age           177
+sibsp           0
+parch           0
+fare            0
+sex             0
+embarked        2
+class           0
+who             0
+adult_male      0
+alone           0
+dtype: int64
+2026-07-19 15:12:58 | INFO | M05 | Train instances: 712
+2026-07-19 15:12:58 | INFO | M05 | Test instances: 179
+2026-07-19 15:12:58 | INFO | M05 | Created preprocessing pipeline with imputing and one-hot encoding
+2026-07-19 15:12:58 | INFO | M05 | Fitting single tree + two ensembles
+2026-07-19 15:12:58 | INFO | M05 | single_tree        accuracy=0.827 precision=0.817 recall=0.710 f1=0.760
+2026-07-19 15:12:59 | INFO | M05 | random_forest      accuracy=0.832 precision=0.810 recall=0.739 f1=0.773
+2026-07-19 15:12:59 | INFO | M05 | gradient_boosting  accuracy=0.810 precision=0.807 recall=0.667 f1=0.730
+2026-07-19 15:12:59 | INFO | M05 | Tuning random forest with GridSearchCV
+2026-07-19 15:13:09 | INFO | M05 | Best GridSearchCV params: {'model__max_depth': None, 'model__min_samples_leaf': 3, 'model__n_estimators': 100}
+2026-07-19 15:13:09 | INFO | M05 | Best CV f1 score: 0.757
+2026-07-19 15:13:09 | INFO | M05 | Tuned random forest test accuracy: 0.821
+2026-07-19 15:13:09 | INFO | M05 | Tuned random forest test precision: 0.836
+2026-07-19 15:13:09 | INFO | M05 | Tuned random forest test recall: 0.667
+2026-07-19 15:13:09 | INFO | M05 | Tuned random forest test f1: 0.742
+2026-07-19 15:13:10 | INFO | M05 | ========================
+2026-07-19 15:13:10 | INFO | M05 | SUMMARY
+2026-07-19 15:13:10 | INFO | M05 | ========================
+2026-07-19 15:13:10 | INFO | M05 | Dataset: titanic
+2026-07-19 15:13:10 | INFO | M05 | Target: survived classification
+2026-07-19 15:13:10 | INFO | M05 | Compared: single decision tree vs random forest vs gradient boosting
+2026-07-19 15:13:10 | INFO | M05 | New skill: preprocessing pipeline plus GridSearchCV tuning
+2026-07-19 15:13:10 | INFO | M05 | Best tuned random forest params: {'model__max_depth': None, 'model__min_samples_leaf': 3, 'model__n_estimators': 100}
+2026-07-19 15:13:10 | INFO | M05 | Tuned random forest accuracy: 0.821
+2026-07-19 15:13:10 | INFO | M05 | Tuned random forest f1: 0.742
+2026-07-19 15:13:10 | INFO | M05 | Executed successfully!
+2026-07-19 15:15:20 | INFO | M05 | === RUN START ===
+2026-07-19 15:15:20 | INFO | M05 | project=M05
+2026-07-19 15:15:20 | INFO | M05 | repo_dir=ml-05-ensembles
+2026-07-19 15:15:20 | INFO | M05 | python=3.14.2
+2026-07-19 15:15:20 | INFO | M05 | os=Windows 11
+2026-07-19 15:15:20 | INFO | M05 | shell=powershell
+2026-07-19 15:15:20 | INFO | M05 | cwd=notebooks
+2026-07-19 15:15:20 | INFO | M05 | github_actions=False
+2026-07-19 15:15:20 | INFO | M05 | Confirming installation:
+2026-07-19 15:15:20 | INFO | M05 |   python:       3.14.2
+2026-07-19 15:15:20 | INFO | M05 |   pandas:       3.0.3
+2026-07-19 15:15:20 | INFO | M05 |   scikit-learn: 1.9.0
+2026-07-19 15:15:20 | INFO | M05 |   seaborn:      0.13.2
+2026-07-19 15:15:20 | INFO | M05 |   matplotlib:   3.11.1
+2026-07-19 15:15:30 | INFO | M05 | === RUN START ===
+2026-07-19 15:15:30 | INFO | M05 | project=M05
+2026-07-19 15:15:30 | INFO | M05 | repo_dir=ml-05-ensembles
+2026-07-19 15:15:30 | INFO | M05 | python=3.14.2
+2026-07-19 15:15:30 | INFO | M05 | os=Windows 11
+2026-07-19 15:15:30 | INFO | M05 | shell=powershell
+2026-07-19 15:15:30 | INFO | M05 | cwd=notebooks
+2026-07-19 15:15:30 | INFO | M05 | github_actions=False
+2026-07-19 15:15:30 | INFO | M05 | Confirming installation:
+2026-07-19 15:15:30 | INFO | M05 |   python:       3.14.2
+2026-07-19 15:15:30 | INFO | M05 |   pandas:       3.0.3
+2026-07-19 15:15:30 | INFO | M05 |   scikit-learn: 1.9.0
+2026-07-19 15:15:30 | INFO | M05 |   seaborn:      0.13.2
+2026-07-19 15:15:30 | INFO | M05 |   matplotlib:   3.11.1
+2026-07-19 15:15:30 | INFO | M05 | Loading dataset: titanic
+2026-07-19 15:15:30 | INFO | M05 | Loaded: 891 rows, 15 columns
+2026-07-19 15:15:30 | DEBUG | M05 | Columns: ['survived', 'pclass', 'sex', 'age', 'sibsp', 'parch', 'fare', 'embarked', 'class', 'who', 'adult_male', 'deck', 'embark_town', 'alive', 'alone']
+2026-07-19 15:15:30 | INFO | M05 | Original rows: 891
+2026-07-19 15:15:30 | INFO | M05 | Model rows before split: 891
+2026-07-19 15:15:30 | INFO | M05 | Target counts:
+survived
+0    549
+1    342
+Name: count, dtype: int64
+2026-07-19 15:15:30 | INFO | M05 | Missing values:
+survived        0
+pclass          0
+age           177
+sibsp           0
+parch           0
+fare            0
+sex             0
+embarked        2
+class           0
+who             0
+adult_male      0
+alone           0
+dtype: int64
+2026-07-19 15:15:30 | INFO | M05 | Train instances: 712
+2026-07-19 15:15:30 | INFO | M05 | Test instances: 179
+2026-07-19 15:15:30 | INFO | M05 | Created preprocessing pipeline with imputing and one-hot encoding
+2026-07-19 15:15:30 | INFO | M05 | Fitting single tree + two ensembles
+2026-07-19 15:15:30 | INFO | M05 | single_tree        accuracy=0.827 precision=0.817 recall=0.710 f1=0.760
+2026-07-19 15:15:31 | INFO | M05 | random_forest      accuracy=0.832 precision=0.810 recall=0.739 f1=0.773
+2026-07-19 15:15:31 | INFO | M05 | gradient_boosting  accuracy=0.810 precision=0.807 recall=0.667 f1=0.730
+2026-07-19 15:15:31 | INFO | M05 | Tuning random forest with GridSearchCV
+2026-07-19 15:15:36 | INFO | M05 | Best GridSearchCV params: {'model__max_depth': None, 'model__min_samples_leaf': 3, 'model__n_estimators': 100}
+2026-07-19 15:15:36 | INFO | M05 | Best CV f1 score: 0.757
+2026-07-19 15:15:36 | INFO | M05 | Tuned random forest test accuracy: 0.821
+2026-07-19 15:15:36 | INFO | M05 | Tuned random forest test precision: 0.836
+2026-07-19 15:15:36 | INFO | M05 | Tuned random forest test recall: 0.667
+2026-07-19 15:15:36 | INFO | M05 | Tuned random forest test f1: 0.742
+2026-07-19 15:15:37 | INFO | M05 | ========================
+2026-07-19 15:15:37 | INFO | M05 | SUMMARY
+2026-07-19 15:15:37 | INFO | M05 | ========================
+2026-07-19 15:15:37 | INFO | M05 | Dataset: titanic
+2026-07-19 15:15:37 | INFO | M05 | Target: survived classification
+2026-07-19 15:15:37 | INFO | M05 | Compared: single decision tree vs random forest vs gradient boosting
+2026-07-19 15:15:37 | INFO | M05 | New skill: preprocessing pipeline plus GridSearchCV tuning
+2026-07-19 15:15:37 | INFO | M05 | Best tuned random forest params: {'model__max_depth': None, 'model__min_samples_leaf': 3, 'model__n_estimators': 100}
+2026-07-19 15:15:37 | INFO | M05 | Tuned random forest accuracy: 0.821
+2026-07-19 15:15:37 | INFO | M05 | Tuned random forest f1: 0.742
+2026-07-19 15:15:37 | INFO | M05 | Executed successfully!
+2026-07-19 15:20:48 | INFO | M05 | === RUN START ===
+2026-07-19 15:20:48 | INFO | M05 | project=M05
+2026-07-19 15:20:48 | INFO | M05 | repo_dir=ml-05-ensembles
+2026-07-19 15:20:48 | INFO | M05 | python=3.14.2
+2026-07-19 15:20:48 | INFO | M05 | os=Windows 11
+2026-07-19 15:20:48 | INFO | M05 | shell=powershell
+2026-07-19 15:20:48 | INFO | M05 | cwd=notebooks
+2026-07-19 15:20:48 | INFO | M05 | github_actions=False
+2026-07-19 15:20:48 | INFO | M05 | Confirming installation:
+2026-07-19 15:20:48 | INFO | M05 |   python:       3.14.2
+2026-07-19 15:20:48 | INFO | M05 |   pandas:       3.0.3
+2026-07-19 15:20:48 | INFO | M05 |   scikit-learn: 1.9.0
+2026-07-19 15:20:48 | INFO | M05 |   seaborn:      0.13.2
+2026-07-19 15:20:48 | INFO | M05 |   matplotlib:   3.11.1
+2026-07-19 15:20:48 | INFO | M05 | Loading dataset: titanic
+2026-07-19 15:20:48 | INFO | M05 | Loaded: 891 rows, 15 columns
+2026-07-19 15:20:48 | DEBUG | M05 | Columns: ['survived', 'pclass', 'sex', 'age', 'sibsp', 'parch', 'fare', 'embarked', 'class', 'who', 'adult_male', 'deck', 'embark_town', 'alive', 'alone']
+2026-07-19 15:20:48 | INFO | M05 | Original rows: 891
+2026-07-19 15:20:48 | INFO | M05 | Model rows before split: 891
+2026-07-19 15:20:48 | INFO | M05 | Target counts:
+survived
+0    549
+1    342
+Name: count, dtype: int64
+2026-07-19 15:20:48 | INFO | M05 | Missing values:
+survived        0
+pclass          0
+age           177
+sibsp           0
+parch           0
+fare            0
+sex             0
+embarked        2
+class           0
+who             0
+adult_male      0
+alone           0
+dtype: int64
+2026-07-19 15:20:48 | INFO | M05 | Train instances: 712
+2026-07-19 15:20:48 | INFO | M05 | Test instances: 179
+2026-07-19 15:20:48 | INFO | M05 | Created preprocessing pipeline with imputing and one-hot encoding
+2026-07-19 15:20:48 | INFO | M05 | Fitting single tree + two ensembles
+2026-07-19 15:20:48 | INFO | M05 | single_tree        accuracy=0.827 precision=0.817 recall=0.710 f1=0.760
+2026-07-19 15:20:48 | INFO | M05 | random_forest      accuracy=0.832 precision=0.810 recall=0.739 f1=0.773
+2026-07-19 15:20:49 | INFO | M05 | gradient_boosting  accuracy=0.810 precision=0.807 recall=0.667 f1=0.730
+2026-07-19 15:20:49 | INFO | M05 | Tuning random forest with GridSearchCV
+2026-07-19 15:20:59 | INFO | M05 | Best GridSearchCV params: {'model__max_depth': None, 'model__min_samples_leaf': 3, 'model__n_estimators': 100}
+2026-07-19 15:20:59 | INFO | M05 | Best CV f1 score: 0.757
+2026-07-19 15:20:59 | INFO | M05 | Tuned random forest test accuracy: 0.821
+2026-07-19 15:20:59 | INFO | M05 | Tuned random forest test precision: 0.836
+2026-07-19 15:20:59 | INFO | M05 | Tuned random forest test recall: 0.667
+2026-07-19 15:20:59 | INFO | M05 | Tuned random forest test f1: 0.742
+2026-07-19 15:20:59 | INFO | M05 | ========================
+2026-07-19 15:20:59 | INFO | M05 | SUMMARY
+2026-07-19 15:20:59 | INFO | M05 | ========================
+2026-07-19 15:20:59 | INFO | M05 | Dataset: titanic
+2026-07-19 15:20:59 | INFO | M05 | Target: survived classification
+2026-07-19 15:20:59 | INFO | M05 | Compared: single decision tree vs random forest vs gradient boosting
+2026-07-19 15:20:59 | INFO | M05 | New skill: preprocessing pipeline plus GridSearchCV tuning
+2026-07-19 15:20:59 | INFO | M05 | Best tuned random forest params: {'model__max_depth': None, 'model__min_samples_leaf': 3, 'model__n_estimators': 100}
+2026-07-19 15:20:59 | INFO | M05 | Tuned random forest accuracy: 0.821
+2026-07-19 15:20:59 | INFO | M05 | Tuned random forest f1: 0.742
+2026-07-19 15:20:59 | INFO | M05 | Executed successfully!
